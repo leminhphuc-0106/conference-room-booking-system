@@ -17,15 +17,15 @@ if TYPE_CHECKING:
     from .beverage_order import BeverageOrder
 
 class Booking(Base):
-    __tablename__ = "booking"
+    __tablename__ = "bookings"
     __table_args__ = (
         Index("ix_booking_room_time", "booking_room", "booking_start_at", "booking_end_at"),
         Index("ix_booking_user_created", "booking_user", "booking_created_at"),
     )
 
     booking_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    booking_user: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("user.user_id"), nullable=False)
-    booking_room: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("room.room_id"), nullable=False)
+    booking_user: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.user_id"), nullable=False)
+    booking_room: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("rooms.room_id"), nullable=False)
     booking_code: Mapped[str] = mapped_column(String(30), unique=True, nullable=False)
     booking_start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     booking_end_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

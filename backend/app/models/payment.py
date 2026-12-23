@@ -13,10 +13,10 @@ if TYPE_CHECKING:
     from .payment_refund import PaymentRefund
 
 class Payment(Base):
-    __tablename__ = "payment"
+    __tablename__ = "payments"
 
     payment_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    payment_booking: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("booking.booking_id"), nullable=False)
+    payment_booking: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("bookings.booking_id"), nullable=False)
     payment_method: Mapped[str] = mapped_column(String(50), nullable=False)
     payment_transaction_code: Mapped[str | None] = mapped_column(String(150))
     payment_amount: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)

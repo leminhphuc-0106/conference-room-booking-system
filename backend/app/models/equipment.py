@@ -14,10 +14,10 @@ if TYPE_CHECKING:
     from .equipment_maintenance import EquipmentMaintenance
 
 class Equipment(Base):
-    __tablename__ = "equipment"
+    __tablename__ = "equipments"
 
     equipment_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    equipment_type: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("equipment_type.equipment_type_id"), nullable=False)
+    equipment_type: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("equipment_types.equipment_type_id"), nullable=False)
     equipment_name: Mapped[str] = mapped_column(String(150), nullable=False)
     equipment_code: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     equipment_serial_number: Mapped[str | None] = mapped_column(String(100))

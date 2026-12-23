@@ -11,10 +11,10 @@ if TYPE_CHECKING:
     from .permission import Permission
 
 class RolePermission(Base):
-    __tablename__ = "role_permission"
+    __tablename__ = "role_permissions"
 
-    rp_role: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("role.role_id"), primary_key=True)
-    rp_permission: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("permission.permission_id"), primary_key=True)
+    rp_role: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("roles.role_id"), primary_key=True)
+    rp_permission: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("permissions.permission_id"), primary_key=True)
 
     role: Mapped["Role"] = relationship(back_populates="role_permissions")
     permission: Mapped["Permission"] = relationship(back_populates="role_permissions")

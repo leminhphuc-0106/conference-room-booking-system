@@ -13,11 +13,11 @@ if TYPE_CHECKING:
     from .user import User
 
 class EquipmentMaintenance(Base):
-    __tablename__ = "equipment_maintenance"
+    __tablename__ = "equipment_maintenances"
 
     em_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    em_created_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("user.user_id"))
-    em_equipment: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("equipment.equipment_id"), nullable=False)
+    em_created_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("users.user_id"))
+    em_equipment: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("equipments.equipment_id"), nullable=False)
     em_reason: Mapped[str | None] = mapped_column(Text)
     em_description: Mapped[str | None] = mapped_column(Text)
     em_start_date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

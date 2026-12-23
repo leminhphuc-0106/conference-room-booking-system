@@ -16,12 +16,12 @@ if TYPE_CHECKING:
     from .discount_room import DiscountRoom
 
 class Room(Base):
-    __tablename__ = "room"
+    __tablename__ = "rooms"
 
     room_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     room_name: Mapped[str] = mapped_column(String(100), nullable=False)
-    room_type: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("room_type.room_type_id"), nullable=False)
-    room_floor: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("floor.floor_id"))
+    room_type: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("room_types.room_type_id"), nullable=False)
+    room_floor: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("floors.floor_id"))
     room_area: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     room_description: Mapped[str | None] = mapped_column(Text)
     room_status: Mapped[str] = mapped_column(String(30), nullable=False)

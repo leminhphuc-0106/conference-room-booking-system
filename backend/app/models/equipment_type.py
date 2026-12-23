@@ -10,7 +10,7 @@ if TYPE_CHECKING:
     from .equipment import Equipment
 
 class EquipmentType(Base):
-    __tablename__ = "equipment_type"
+    __tablename__ = "equipment_types"
 
     equipment_type_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     equipment_type_name: Mapped[str] = mapped_column(String(100), nullable=False)

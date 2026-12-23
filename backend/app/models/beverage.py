@@ -12,10 +12,10 @@ if TYPE_CHECKING:
     from .beverage_order_detail import BeverageOrderDetail
 
 class Beverage(Base):
-    __tablename__ = "beverage"
+    __tablename__ = "beverages"
 
     beverage_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    beverage_category: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("beverage_category.category_id"), nullable=False)
+    beverage_category: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("beverage_categories.category_id"), nullable=False)
     beverage_name: Mapped[str] = mapped_column(String(150), nullable=False)
     beverage_description: Mapped[str | None] = mapped_column(Text)
     beverage_price: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)

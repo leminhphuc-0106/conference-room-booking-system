@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from .room_price import RoomPrice
 
 class RoomType(Base):
-    __tablename__ = "room_type"
+    __tablename__ = "room_types"
 
     room_type_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     room_type_name: Mapped[str] = mapped_column(String(100), nullable=False)

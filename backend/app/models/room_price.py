@@ -12,10 +12,10 @@ if TYPE_CHECKING:
     from .room_type import RoomType
 
 class RoomPrice(Base):
-    __tablename__ = "room_price"
+    __tablename__ = "room_prices"
 
     rp_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    rp_room_type: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("room_type.room_type_id"), nullable=False)
+    rp_room_type: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("room_types.room_type_id"), nullable=False)
     rp_price: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)
     rp_effective_from: Mapped[date] = mapped_column(Date, nullable=False)
     rp_effective_to: Mapped[date | None] = mapped_column(Date)

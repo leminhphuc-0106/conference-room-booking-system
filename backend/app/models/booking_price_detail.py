@@ -14,11 +14,11 @@ if TYPE_CHECKING:
     from .discount import Discount
 
 class BookingPriceDetail(Base):
-    __tablename__ = "booking_price_detail"
+    __tablename__ = "booking_price_details"
 
     bpd_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    bpd_booking: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("booking.booking_id"), nullable=False)
-    bpd_policy: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("discount.policy_id"))
+    bpd_booking: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("bookings.booking_id"), nullable=False)
+    bpd_policy: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("discounts.policy_id"))
     bpd_description: Mapped[str | None] = mapped_column(String(255))
     bpd_adjustment_type: Mapped[str | None] = mapped_column(String(30))
     bpd_adjustment_value: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))

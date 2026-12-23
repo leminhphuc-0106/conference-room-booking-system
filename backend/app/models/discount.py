@@ -12,7 +12,7 @@ if TYPE_CHECKING:
     from .discount_room import DiscountRoom
 
 class Discount(Base):
-    __tablename__ = "discount"
+    __tablename__ = "discounts"
 
     policy_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     policy_name: Mapped[str] = mapped_column(String(100), nullable=False)

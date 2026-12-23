@@ -13,14 +13,14 @@ if TYPE_CHECKING:
     from .booking import Booking
 
 class User(Base):
-    __tablename__ = "user"
+    __tablename__ = "users"
 
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_lastname: Mapped[str | None] = mapped_column(String(100))
     user_firstname: Mapped[str | None] = mapped_column(String(100))
     user_birthday: Mapped[date | None] = mapped_column(Date)
     user_sex: Mapped[str | None] = mapped_column(String(10))
-    user_role: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("role.role_id"), nullable=False)
+    user_role: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("roles.role_id"), nullable=False)
     user_numberphone: Mapped[str | None] = mapped_column(String(15), unique=True)
     user_email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
     user_password: Mapped[str] = mapped_column(String(255), nullable=False)

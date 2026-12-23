@@ -17,14 +17,14 @@ if TYPE_CHECKING:
 
 
 class BeverageOrder(Base):
-    __tablename__ = "beverage_order"
+    __tablename__ = "beverage_orders"
 
     beverage_order_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
     bo_booking: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("booking.booking_id"),
+        ForeignKey("bookings.booking_id"),
         nullable=False
     )
     bo_code: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)

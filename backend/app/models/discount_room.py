@@ -11,10 +11,10 @@ if TYPE_CHECKING:
     from .room import Room
 
 class DiscountRoom(Base):
-    __tablename__ = "discount_room"
+    __tablename__ = "discount_rooms"
 
-    policy_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("discount.policy_id"), primary_key=True)
-    room_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("room.room_id"), primary_key=True)
+    policy_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("discounts.policy_id"), primary_key=True)
+    room_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("rooms.room_id"), primary_key=True)
 
     discount: Mapped["Discount"] = relationship(back_populates="rooms")
     room: Mapped["Room"] = relationship(back_populates="discounts")

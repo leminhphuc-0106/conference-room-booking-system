@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from .role_permission import RolePermission
 
 class Role(Base):
-    __tablename__ = "role"
+    __tablename__ = "roles"
 
     role_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     role_name: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)

@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from .beverage import Beverage
 
 class BeverageCategory(Base):
-    __tablename__ = "beverage_category"
+    __tablename__ = "beverage_categories"
 
     category_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     category_name: Mapped[str] = mapped_column(String(100), nullable=False)

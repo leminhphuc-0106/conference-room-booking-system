@@ -8,8 +8,6 @@ def check_tables_exist() -> bool:
 
     print(tables)
 
-
-
 #Kiểm tra kết nối
 def test_database_connection():
     from sqlalchemy import text
@@ -21,3 +19,5 @@ def test_database_connection():
 
     except Exception as e:
         print("Database connection failed:", e)
+
+

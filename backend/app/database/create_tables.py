@@ -1,8 +1,8 @@
-from database.connection import engine
-from models.base import Base
+from app.database.connection import engine
+from app.models.base import Base
 
 # Import toàn bộ models để đăng ký metadata
-import models
+from app import  models
 def create_tables():
     try:
         Base.metadata.create_all(bind=engine)
@@ -12,6 +12,3 @@ def create_tables():
         print(f"Create tables failed: {e}")
         raise
 
-
-# if __name__ == "__main__":
-#     create_tables()

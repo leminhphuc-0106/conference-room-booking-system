@@ -18,5 +18,5 @@ class RoomType(Base):
     room_type_description: Mapped[str | None] = mapped_column(Text)
     room_type_capacity: Mapped[int] = mapped_column(Integer, nullable=False)
 
-    rooms: Mapped[list["Room"]] = relationship(back_populates="room_type")
+    rooms: Mapped[list["Room"]] = relationship(back_populates="room_type_rel")
     prices: Mapped[list["RoomPrice"]] = relationship(back_populates="room_type")

@@ -1,0 +1,92 @@
+[
+  {
+    "user_lastname": "Nguyen",
+    "user_firstname": "Minh Anh",
+    "user_birthday": "2002-05-15",
+    "user_sex": "Nam",
+    "user_numberphone": "0901234567",
+    "user_email": "minhanh.nguyen@example.com",
+    "user_password": "MinhAnh@123"
+  },
+  {
+    "user_lastname": "Tran",
+    "user_firstname": "Thu Ha",
+    "user_birthday": "2001-08-22",
+    "user_sex": "Nu",
+    "user_numberphone": "0912345678",
+    "user_email": "thuha.tran@example.com",
+    "user_password": "ThuHa@12345"
+  },
+  {
+    "user_lastname": "Le",
+    "user_firstname": "Quoc Bao",
+    "user_birthday": "2003-11-10",
+    "user_sex": "Nam",
+    "user_numberphone": "0923456789",
+    "user_email": "quocbao.le@example.com",
+    "user_password": "QuocBao@123"
+  },
+  {
+    "user_lastname": "Pham",
+    "user_firstname": "Ngoc Linh",
+    "user_birthday": "2000-03-18",
+    "user_sex": "Nu",
+    "user_numberphone": "0934567890",
+    "user_email": "ngoclinh.pham@example.com",
+    "user_password": "NgocLinh@123"
+  },
+  {
+    "user_lastname": "Vo",
+    "user_firstname": "Thanh Tung",
+    "user_birthday": "1999-12-05",
+    "user_sex": "Nam",
+    "user_numberphone": "0945678901",
+    "user_email": "thanhtung.vo@example.com",
+    "user_password": "ThanhTung@123"
+  },
+  {
+    "user_lastname": "Huynh",
+    "user_firstname": "My Duyen",
+    "user_birthday": "2002-07-25",
+    "user_sex": "Nu",
+    "user_numberphone": "0956789012",
+    "user_email": "myduyen.huynh@example.com",
+    "user_password": "MyDuyen@123"
+  },
+  {
+    "user_lastname": "Phan",
+    "user_firstname": "Hoang Nam",
+    "user_birthday": "2001-01-30",
+    "user_sex": "Nam",
+    "user_numberphone": "0967890123",
+    "user_email": "hoangnam.phan@example.com",
+    "user_password": "HoangNam@123"
+  },
+  {
+    "user_lastname": "Dang",
+    "user_firstname": "Bao Tram",
+    "user_birthday": "2003-09-12",
+    "user_sex": "Nu",
+    "user_numberphone": "0978901234",
+    "user_email": "baotram.dang@example.com",
+    "user_password": "BaoTram@123"
+  },
+  {
+    "user_lastname": "Bui",
+    "user_firstname": "Gia Huy",
+    "user_birthday": "2000-06-08",
+    "user_sex": "Nam",
+    "user_numberphone": "0989012345",
+    "user_email": "giahuy.bui@example.com",
+    "user_password": "GiaHuy@123"
+  },
+  {
+    "user_lastname": "Do",
+    "user_firstname": "Khanh Vy",
+    "user_birthday": "2002-10-20",
+    "user_sex": "Nu",
+    "user_numberphone": "0990123456",
+    "user_email": "khanhvy.do@example.com",
+    "user_password": "KhanhVy@123"
+  }
+]

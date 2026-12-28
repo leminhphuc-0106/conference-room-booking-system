@@ -13,6 +13,7 @@ class DuplicateEmailError(Exception):
 
 
 class UserService:
+    DEFAULT_USER_ROLE = "708aa56b-87db-4e40-9a21-171abcce1476"
 
     # Lấy toàn bộ User
     @staticmethod
@@ -46,8 +47,12 @@ class UserService:
         new_user = User(
             user_lastname=user_data.user_lastname,
             user_firstname=user_data.user_firstname,
+            user_birthday=user_data.user_birthday,
+            user_sex=user_data.user_sex,
+            user_numberphone=user_data.user_numberphone,
             user_email=user_data.user_email,
-            user_password=hashed_password
+            user_password=hashed_password,
+            user_role=UserService.DEFAULT_USER_ROLE
         )
 
         db.add(new_user)

@@ -7,6 +7,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from .base import Base
 
+#Tránh import không cần thiết tại runtime
 if TYPE_CHECKING:
     from .role import Role
     from .equipment_maintenance import EquipmentMaintenance

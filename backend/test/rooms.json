@@ -1,0 +1,26 @@
+[
+    {
+        "room_name": "Meeting Room 101",
+        "room_type": "UUID_ROOM_TYPE_STANDARD",
+        "room_floor": "UUID_FLOOR_1",
+        "room_area": 35.00,
+        "room_description": "Phòng họp tiêu chuẩn, trang bị bàn họp và máy chiếu",
+        "room_status": "available"
+    },
+    {
+        "room_name": "Conference Room 201",
+        "room_type": "UUID_ROOM_TYPE_DELUXE",
+        "room_floor": "UUID_FLOOR_2",
+        "room_area": 65.00,
+        "room_description": "Phòng hội nghị rộng rãi, trang bị màn hình lớn và hệ thống âm thanh",
+        "room_status": "available"
+    },
+    {
+        "room_name": "Meeting Room 301",
+        "room_type": "UUID_ROOM_TYPE_FAMILY",
+        "room_floor": "UUID_FLOOR_3",
+        "room_area": 90.00,
+        "room_description": "Phòng họp lớn, phù hợp tổ chức hội thảo và cuộc họp đông người",
+        "room_status": "available"
+    }
+]

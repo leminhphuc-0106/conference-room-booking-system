@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from uuid import UUID
 
 from app.database.dependencies import get_db
-from app.controllers.role_controller import RoleController
+from app.controllers.role import RoleController
 from app.schemas.role import RoleCreate, RoleUpdate, RoleResponse
 
 

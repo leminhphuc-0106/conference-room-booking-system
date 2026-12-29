@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from uuid import UUID
 
-from app.services.user_service import (
+from app.services.user import (
     UserService,
     DuplicateEmailError
 )

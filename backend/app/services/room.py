@@ -1,0 +1,126 @@
+from uuid import UUID
+from sqlalchemy.orm import Session
+from app.models.room import Room
+from app.models.room_type import RoomType
+from app.models.floor import Floor
+from app.schemas.room import RoomCreate, RoomUpdate
+
+
+class RoomNotFoundError(Exception):
+    pass
+
+class RoomTypeNotFoundError(Exception):
+    pass
+
+class FloorNotFoundError(Exception):
+    pass
+
+class InvalidRoomDataError(Exception):
+    pass
+
+
+class RoomService:
+    # Kiểm tra Room có tồn tại không
+    @staticmethod
+    def _get_room(db: Session, room_id: UUID):
+        room = db.query(Room).filter(
+            Room.room_id == room_id
+        ).first()
+
+        if not room:
+            raise RoomNotFoundError()
+
+        return room
+
+    # Kiểm tra RoomType có tồn tại không
+    @staticmethod
+    def _check_room_type(db: Session, room_type_id: UUID):
+        room_type = db.query(RoomType).filter(
+            RoomType.room_type_id == room_type_id
+        ).first()
+
+        if not room_type:
+            raise RoomTypeNotFoundError()
+
+    # Kiểm tra Floor có tồn tại không
+    @staticmethod
+    def _check_floor(db: Session, floor_id: UUID | None):
+        if floor_id is None:
+            return
+
+        floor = db.query(Floor).filter(
+            Floor.floor_id == floor_id
+        ).first()
+
+        if not floor:
+            raise FloorNotFoundError()
+
+    # Lấy toàn bộ Room
+    @staticmethod
+    def get_all_rooms(db: Session):
+        return db.query(Room).all()
+
+    # Lấy Room theo ID
+    @staticmethod
+    def get_room_by_id(db: Session, room_id: UUID):
+        return RoomService._get_room(db, room_id)
+
+    # Tạo Room
+    @staticmethod
+    def create_room(db: Session, room_data: RoomCreate):
+        RoomService._check_room_type(db, room_data.room_type)
+        RoomService._check_floor(db, room_data.room_floor)
+        new_room = Room(**room_data.model_dump())
+        db.add(new_room)
+        db.commit()
+        db.refresh(new_room)
+
+        return new_room
+
+    # Cập nhật Room
+    @staticmethod
+    def update_room(
+        db: Session,
+        room_id: UUID,
+        room_data: RoomUpdate
+    ):
+        room = RoomService._get_room(db, room_id)
+
+        update_data = room_data.model_dump(exclude_unset=True)
+
+        # Kiểm tra các trường không được phép null
+        for field in ["room_name", "room_type", "room_status"]:
+            if field in update_data and update_data[field] is None:
+                raise InvalidRoomDataError(
+                    f"{field} cannot be null"
+                )
+
+        # Kiểm tra RoomType nếu có cập nhật
+        if "room_type" in update_data:
+            RoomService._check_room_type(
+                db, update_data["room_type"]
+            )
+
+        # Kiểm tra Floor nếu có cập nhật
+        if "room_floor" in update_data:
+            RoomService._check_floor(
+                db, update_data["room_floor"]
+            )
+
+        for key, value in update_data.items():
+            setattr(room, key, value)
+
+        db.commit()
+        db.refresh(room)
+
+        return room
+
+    # Xóa Room
+    @staticmethod
+    def delete_room(db: Session, room_id: UUID):
+        room = RoomService._get_room(db, room_id)
+
+        db.delete(room)
+        db.commit()
+
+        return True

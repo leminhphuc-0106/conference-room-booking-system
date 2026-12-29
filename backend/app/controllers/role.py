@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from uuid import UUID
 
-from app.services.role_service import RoleService
+from app.services.role import RoleService
 from app.schemas.role import RoleCreate, RoleUpdate
 
 

@@ -1,0 +1,17 @@
+[
+    {
+        "room_type_name": "Small Meeting Room",
+        "room_type_description": "Phòng họp nhỏ, phù hợp cho các cuộc họp nhóm từ 2 đến 6 người",
+        "room_type_capacity": 6
+    },
+    {
+        "room_type_name": "Standard Meeting Room",
+        "room_type_description": "Phòng họp tiêu chuẩn, phù hợp cho các cuộc họp nhóm và trao đổi công việc từ 7 đến 15 người",
+        "room_type_capacity": 15
+    },
+    {
+        "room_type_name": "Conference Room",
+        "room_type_description": "Phòng hội nghị có không gian rộng, phù hợp cho hội thảo và các cuộc họp quy mô lớn từ 16 đến 30 người",
+        "room_type_capacity": 30
+    }
+]

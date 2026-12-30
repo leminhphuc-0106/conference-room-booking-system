@@ -7,10 +7,13 @@ from app.services.room import (
     RoomNotFoundError,
     RoomTypeNotFoundError,
     FloorNotFoundError,
-    InvalidRoomDataError
+    InvalidRoomDataError,
+    RoomNameDuplicateError
 )
 
 from app.schemas.room import RoomCreate, RoomUpdate
+
+
 class RoomController:
 
     # Lấy toàn bộ Room
@@ -48,6 +51,12 @@ class RoomController:
                 detail="Floor not found"
             )
 
+        except RoomNameDuplicateError:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Room name already exists"
+            )
+
     # Cập nhật Room
     @staticmethod
     def update_room(
@@ -82,6 +91,12 @@ class RoomController:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail=str(e)
+            )
+
+        except RoomNameDuplicateError:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Room name already exists"
             )
 
     # Xóa Room

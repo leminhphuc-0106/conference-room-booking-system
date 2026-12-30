@@ -18,6 +18,8 @@ class FloorNotFoundError(Exception):
 class InvalidRoomDataError(Exception):
     pass
 
+class RoomNameDuplicateError(Exception):
+    pass
 
 class RoomService:
     # Kiểm tra Room có tồn tại không
@@ -55,6 +57,23 @@ class RoomService:
         if not floor:
             raise FloorNotFoundError()
 
+    # Kiểm tra Room có bị trùng tên không
+    @staticmethod
+    def _check_room_name(
+        db: Session,
+        room_name: str,
+        exclude_room_id: UUID | None = None
+    ):
+        query = db.query(Room).filter(
+            Room.room_name == room_name
+        )
+
+        if exclude_room_id is not None:
+            query = query.filter(Room.room_id != exclude_room_id)
+
+        if query.first():
+            raise RoomNameDuplicateError("Room name already exists")
+
     # Lấy toàn bộ Room
     @staticmethod
     def get_all_rooms(db: Session):
@@ -68,9 +87,15 @@ class RoomService:
     # Tạo Room
     @staticmethod
     def create_room(db: Session, room_data: RoomCreate):
+        RoomService._check_room_name(
+            db, room_data.room_name
+        )
+
         RoomService._check_room_type(db, room_data.room_type)
         RoomService._check_floor(db, room_data.room_floor)
+
         new_room = Room(**room_data.model_dump())
+
         db.add(new_room)
         db.commit()
         db.refresh(new_room)
@@ -94,6 +119,14 @@ class RoomService:
                 raise InvalidRoomDataError(
                     f"{field} cannot be null"
                 )
+
+        # Kiểm tra RoomName nếu có cập nhật
+        if "room_name" in update_data:
+            RoomService._check_room_name(
+                db,
+                update_data["room_name"],
+                exclude_room_id=room_id
+            )
 
         # Kiểm tra RoomType nếu có cập nhật
         if "room_type" in update_data:

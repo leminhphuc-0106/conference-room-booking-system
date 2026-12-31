@@ -1,6 +1,7 @@
 from decimal import Decimal
 from uuid import UUID
-
+from app.schemas.room_type import RoomTypeResponse
+from app.schemas.room_img import RoomImageResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -28,5 +29,8 @@ class RoomUpdate(BaseModel):
 
 class RoomResponse(RoomBase):
     room_id: UUID
+
+    room_type_detail: RoomTypeResponse
+    images: list[RoomImageResponse] = Field(default_factory=list)
 
     model_config = ConfigDict(from_attributes=True)

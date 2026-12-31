@@ -36,7 +36,7 @@ class Room(Base):
     room_status: Mapped[str] = mapped_column(String(30), nullable=False)
 
     # Relationships
-    room_type_rel: Mapped["RoomType"] = relationship(back_populates="rooms")
+    room_type_detail: Mapped["RoomType"] = relationship(back_populates="rooms")
     floor: Mapped["Floor | None"] = relationship(back_populates="rooms")
     images: Mapped[list["RoomImage"]] = relationship(
         back_populates="room", cascade="all, delete-orphan"

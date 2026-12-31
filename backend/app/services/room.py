@@ -4,6 +4,7 @@ from app.models.room import Room
 from app.models.room_type import RoomType
 from app.models.floor import Floor
 from app.schemas.room import RoomCreate, RoomUpdate
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 
 class RoomNotFoundError(Exception):
@@ -73,16 +74,41 @@ class RoomService:
 
         if query.first():
             raise RoomNameDuplicateError("Room name already exists")
+        
+    # Lấy Room kèm RoomType và Images
+    @staticmethod
+    def _get_room_with_relations(db: Session, room_id: UUID):
+        room = (
+            db.query(Room)
+            .options(
+                joinedload(Room.room_type_detail),
+                selectinload(Room.images)
+            )
+            .filter(Room.room_id == room_id)
+            .first()
+        )
 
-    # Lấy toàn bộ Room
+        if not room:
+            raise RoomNotFoundError()
+
+        return room
+    
+    # Lấy toàn bộ Room kèm RoomType và Images
     @staticmethod
     def get_all_rooms(db: Session):
-        return db.query(Room).all()
-
+        return (
+            db.query(Room)
+            .options(
+                joinedload(Room.room_type_detail),
+                selectinload(Room.images)
+            )
+            .all()
+        )
+    
     # Lấy Room theo ID
     @staticmethod
     def get_room_by_id(db: Session, room_id: UUID):
-        return RoomService._get_room(db, room_id)
+        return RoomService._get_room_with_relations(db, room_id)
 
     # Tạo Room
     @staticmethod
@@ -98,9 +124,10 @@ class RoomService:
 
         db.add(new_room)
         db.commit()
-        db.refresh(new_room)
 
-        return new_room
+        return RoomService._get_room_with_relations(
+            db, new_room.room_id
+        )
 
     # Cập nhật Room
     @staticmethod
@@ -144,9 +171,10 @@ class RoomService:
             setattr(room, key, value)
 
         db.commit()
-        db.refresh(room)
 
-        return room
+        return RoomService._get_room_with_relations(
+            db, room_id
+        )
 
     # Xóa Room
     @staticmethod

@@ -15,16 +15,6 @@ const routes = [
         name: 'Home',
         component: HomeCustomer
     },
-    // {
-    //     path: '/rooms',
-    //     name: 'RoomList',
-    //     component: RoomList
-    // },
-    // {
-    //     path: '/rooms/:id',
-    //     name: 'RoomDetail',
-    //     component: RoomDetail
-    // },
     {
         path: '/login',
         name: 'Login',
